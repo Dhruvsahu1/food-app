@@ -9,4 +9,6 @@ const upload = multer({
 })
 
 router.post("/",authVerifier.authFoodPartnerMiddleWare,upload.single("video"),foodController.foodCreate);
+
+router.get("/",authVerifier.authUserMiddleWare,foodController.getFoodItems)
 module.exports = router;
